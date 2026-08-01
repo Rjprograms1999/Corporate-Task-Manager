@@ -1,107 +1,161 @@
 # Corporate Task Manager
 
-Corporate Task Manager is a full-stack task management application built with the MERN stack. It is designed to help organizations manage teams, assign tasks, track progress, and allow team members to update their work through separate dashboards.
+![React](https://img.shields.io/badge/React-18.2-blue.svg)
+![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)
+![MongoDB](https://img.shields.io/badge/MongoDB-5.0-brightgreen.svg)
+![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3.4.17-skyblue.svg)
+![License](https://img.shields.io/badge/License-MIT-blue.svg)
 
-This project is ideal for demonstrating a practical CRUD-based web app with a clean frontend, API-driven backend, and MongoDB persistence.
+Corporate Task Manager is a full-stack MERN application for organizing teams and managing tasks across a corporate workflow. It includes an admin Alpha dashboard for creating teams and tasks, plus a Beta dashboard for team-specific task review.
+
+## Overview
+
+- Create, update, delete, and view teams and tasks
+- Assign tasks to teams with priority, status, and deadline tracking
+- Filter and sort tasks by team, priority, and deadline
+- Separate dashboard for team members to view assigned work
+- Built with React, Express, MongoDB, and Tailwind CSS
+
+## Screenshots
+
+The repo includes screenshot assets in the `screenshots/` folder so the README renders nicely on GitHub.
+
+### Alpha Dashboard
+
+![Alpha Dashboard](screenshots/alpha-dashboard.png)
+
+### Beta Dashboard
+
+![Beta Dashboard](screenshots/beta-dashboard.png)
 
 ## Features
 
-- Admin/manager dashboard for creating and managing teams
-- Create, update, delete, and view tasks
-- Assign tasks to specific teams
-- Set task priority and deadline
-- Mark tasks as Pending, Completed, or Cancelled
-- Filter and sort tasks by team and priority
-- Team-specific dashboard for Beta users to review their assigned work
-- Responsive UI styled with Tailwind CSS
+- Team management CRUD
+- Task management CRUD
+- Task priority, deadline, and status
+- Filter, sort, and team-specific views
+- API-driven frontend with React Context
+- Responsive UI using Tailwind CSS
 
 ## Tech Stack
 
-- Frontend: React, React Router, Tailwind CSS, Axios
+- Frontend: React, React Router, Axios, Tailwind CSS
 - Backend: Node.js, Express.js
-- Database: MongoDB with Mongoose
-- State Management: React Context API
+- Database: MongoDB, Mongoose
+- State: React Context API
 
 ## Project Structure
 
-- backend/: Express server, routes, controllers, models, and database connection
-- frontend/: React application with pages, components, and context
+- `backend/`: Express server, API routes, controllers, models, database connection
+- `frontend/`: React application, components, pages, context
 
 ## Prerequisites
 
-Before running the project locally, make sure you have:
+- Node.js
+- npm
+- MongoDB local instance or MongoDB Atlas connection string
 
-- Node.js installed
-- npm installed
-- MongoDB running locally or a MongoDB Atlas connection string
+## Installation
 
-## Installation and Setup
+1. Clone the repository:
 
-1. Clone the repository
+```bash
+git clone <your-repository-url>
+cd corporate-task-manager
+```
 
-   ```bash
-   git clone <your-repository-url>
-   cd corporate-task-manager
-   ```
+2. Install backend dependencies:
 
-2. Backend setup
+```bash
+cd backend
+npm install
+```
 
-   ```bash
-   cd backend
-   npm install
-   ```
+3. Create `.env` in `backend/` with:
 
-   Create a file named `.env` inside the backend folder and add:
+```env
+PORT=5000
+MONGO_URI=mongodb://localhost:27017/task_manager
+```
 
-   ```env
-   PORT=5000
-   MONGO_URI=mongodb://localhost:27017/task_manager
-   ```
+4. Start the backend server:
 
-   If you are using MongoDB Atlas, replace the URI with your cloud connection string.
+```bash
+npm run dev
+```
 
-3. Start the backend server
+5. Install frontend dependencies and start the app:
 
-   ```bash
-   npm run dev
-   ```
+```bash
+cd ../frontend
+npm install
+npm start
+```
 
-   The backend will run on `http://localhost:5000`.
+6. Open `http://localhost:3000`
 
-4. Frontend setup
+## Local Development
 
-   ```bash
-   cd ../frontend
-   npm install
-   npm start
-   ```
+- Backend API: `http://localhost:5000`
+- Frontend UI: `http://localhost:3000`
 
-   The frontend will run on `http://localhost:3000`.
+## API Endpoints
 
-## Usage
-
-- Open the app in your browser at `http://localhost:3000`
-- Use the Alpha dashboard to create teams and tasks
-- Navigate to team-specific Beta routes such as `/beta/TeamName` to view team tasks
-
-## API Overview
-
-The backend exposes RESTful endpoints for teams and tasks:
+### Teams
 
 - `GET /api/teams`
 - `POST /api/teams`
 - `PUT /api/teams/:id`
 - `DELETE /api/teams/:id`
+
+### Tasks
+
 - `GET /api/tasks`
 - `POST /api/tasks`
 - `PUT /api/tasks/:id`
 - `DELETE /api/tasks/:id`
 
+## Deployment
+
+For deployment, use a cloud MongoDB connection string and update the backend `.env` file. Common hosting choices:
+
+- Frontend: Vercel, Netlify
+- Backend: Render, Railway, Heroku
+
+## GitHub Publishing
+
+1. Initialize Git if needed:
+
+```bash
+git init
+```
+
+2. Add files:
+
+```bash
+git add .
+```
+
+3. Commit:
+
+```bash
+git commit -m "Initial commit"
+```
+
+4. Add remote and push:
+
+```bash
+git branch -M main
+git remote add origin https://github.com/your-username/your-repository-name.git
+git push -u origin main
+```
+
 ## Notes
 
-- The app currently uses a local development setup with a MongoDB instance.
-- For production deployment, you should add proper environment variables and deployment configuration.
+- The project uses local MongoDB by default.
+- Replace `<your-repository-url>` and the GitHub remote URL with your actual repository path.
+- Add screenshots to the `screenshots/` folder so the visuals appear on GitHub.
 
 ## License
 
-This project is open for learning and personal use.
+MIT License
