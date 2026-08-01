@@ -16,9 +16,6 @@ Corporate Task Manager is a full-stack MERN application for organizing teams and
 - Separate dashboard for team members to view assigned work
 - Built with React, Express, MongoDB, and Tailwind CSS
 
-## Screenshots
-
-The repo includes screenshot assets in the `screenshots/` folder so the README renders nicely on GitHub.
 
 ### Alpha Dashboard
 
